@@ -318,5 +318,31 @@
         "valid": false
       }
     ]
+  },
+  {
+    "description": "deepProperties keyword with a non-numeric segment containing a digit",
+    "schema": {
+      "type": "object",
+      "deepProperties": {
+        "/foo/line1/bar": {"type": "number"}
+      }
+    },
+    "tests": [
+      {
+        "description": "object with valid nested property is valid",
+        "data": {"foo": {"line1": {"bar": 1}}},
+        "valid": true
+      },
+      {
+        "description": "object with invalid nested property is invalid",
+        "data": {"foo": {"line1": {"bar": "1"}}},
+        "valid": false
+      },
+      {
+        "description": "array in place of the named segment is invalid",
+        "data": {"foo": [{"bar": 1}]},
+        "valid": false
+      }
+    ]
   }
 ]
