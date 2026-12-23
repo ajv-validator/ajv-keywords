@@ -43,6 +43,17 @@ describe('option "code.regExp"', () => {
     testValidate(validate)
   })
 
+  it("should pass the flags of option unicodeRegExp to the engine", () => {
+    const regExp = getRegExpStub()
+    const ajv = ajvKeywordsPlugin(new Ajv({unicodeRegExp: false, code: {regExp}}))
+    ajv.compile(schema)
+    regExp.calls.should.have.deep.members([
+      ["foo", "i"],
+      ["bar", "i"],
+      ["f.*o", ""],
+    ])
+  })
+
   function testValidate(validate: ValidateFunction): void {
     validate({foo: "Food", bar: "Barmen"}).should.equal(true)
     validate({foo: "fog", bar: "Barmen"}).should.equal(false)
