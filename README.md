@@ -184,6 +184,8 @@ This keyword applies only to strings. If the data is not a string, the validatio
 
 The value of this keyword can be either a string (the result of `regexp.toString()`) or an object with the properties `pattern` and `flags` (the same strings that should be passed to RegExp constructor).
 
+The regular expression is created with the engine of Ajv option [code.regExp](https://ajv.js.org/options.html#code), with these flags.
+
 ```javascript
 const schema = {
   type: "object",
@@ -378,6 +380,8 @@ This keyword applies only to objects. If the data is not an object, the validati
 The value of this keyword should be an array of strings, each string being a regular expression. For data object to be valid each regular expression in this array should match at least one property name in the data object.
 
 If the array contains multiple regular expressions, more than one expression can match the same property name.
+
+Regular expressions are created with the engine of Ajv option [code.regExp](https://ajv.js.org/options.html#code).
 
 ```javascript
 const schema = {
