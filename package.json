@@ -16,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/epoberezkin/ajv-keywords.git"
+    "url": "git+https://github.com/ajv-validator/ajv-keywords.git"
   },
   "keywords": [
     "JSON-Schema",
