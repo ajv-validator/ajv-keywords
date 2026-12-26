@@ -30,7 +30,7 @@ function getSchema(jsonPointer: string, schema: SchemaObject): SchemaObject {
     segment = unescapeJsonPointer(segment)
     const properties: Record<string, Schema> = (pointerSchema.properties = {})
     let items: SchemaObject[] | undefined
-    if (/[0-9]+/.test(segment)) {
+    if (/^[0-9]+$/.test(segment)) {
       let count = +segment
       items = pointerSchema.items = []
       pointerSchema.type = ["object", "array"]
