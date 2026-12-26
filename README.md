@@ -39,7 +39,6 @@ Custom JSON-Schema keywords for [Ajv](https://github.com/epoberezkin/ajv) valida
   - [Keywords for all types](#keywords-for-all-types)
     - [select/selectCases/selectDefault](#selectselectcasesselectdefault)
 - [Security contact](#security-contact)
-- [Open-source software support](#open-source-software-support)
 - [License](#license)
 
 <sup>\*</sup> - keywords that modify data
@@ -734,15 +733,7 @@ const schema = {
 
 ## Security contact
 
-To report a security vulnerability, please use the
-[Tidelift security contact](https://tidelift.com/security).
-Tidelift will coordinate the fix and disclosure.
-
-Please do NOT report security vulnerabilities via GitHub issues.
-
-## Open-source software support
-
-Ajv-keywords is a part of [Tidelift subscription](https://tidelift.com/subscription/pkg/npm-ajv-keywords?utm_source=npm-ajv-keywords&utm_medium=referral&utm_campaign=readme) - it provides a centralised support to open-source software users, in addition to the support provided by software maintainers.
+To report a security vulnerability, please use GitHub's ["Report a vulnerability"](https://github.com/ajv-validator/ajv-keywords/security/advisories/new) button on the Security tab of this repository. Please do NOT report security vulnerabilities via GitHub issues.
 
 ## License
 
