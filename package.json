@@ -9,10 +9,11 @@
     "prepublish": "npm run build",
     "prettier:write": "prettier --write \"./**/*.{md,json,yaml,js,ts}\"",
     "prettier:check": "prettier --list-different \"./**/*.{md,json,yaml,js,ts}\"",
-    "test": "npm link && npm link ajv-keywords && npm run eslint && npm run test-cov",
+    "test": "npm link && npm link ajv-keywords && npm run eslint && npm run test-types && npm run test-cov",
     "eslint": "eslint \"src/**/*.*s\" \"spec/**/*.*s\"",
     "test-spec": "jest spec/*.ts",
-    "test-cov": "jest spec/*.ts --coverage"
+    "test-cov": "jest spec/*.ts --coverage",
+    "test-types": "tsc --module node16 --moduleResolution node16 --target es2020 --lib es2020 --strict --noEmit test-types/transform-node16.mts"
   },
   "repository": {
     "type": "git",

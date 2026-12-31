@@ -94,5 +94,4 @@ function configKey(s: string): string {
   return s.toLowerCase()
 }
 
-export default getDef
-module.exports = getDef
+export = getDef
