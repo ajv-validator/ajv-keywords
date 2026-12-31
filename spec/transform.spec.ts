@@ -1,3 +1,4 @@
+import Ajv from "ajv"
 import transformPlugin from "../dist/keywords/transform"
 import transformDef from "../dist/definitions/transform"
 import getAjvInstances from "./ajv_instances"
@@ -139,5 +140,39 @@ describe('keyword "transform"', () => {
 
       schema.properties.p.transform.should.deep.equal(["trimLeft"])
     })
+  })
+
+  ajvs.forEach((ajv, i) => {
+    it(`should preserve whitespace when transform array is empty #${i}`, () => {
+      const data = ["  KeepSpaces  "]
+      const schema = {type: "array", items: {type: "string", transform: []}}
+      ajv.validate(schema, data).should.equal(true)
+      data.should.deep.equal(["  KeepSpaces  "])
+    })
+  })
+
+  it("should export callable CommonJS subpaths without nested default", () => {
+    const cjsDef = require("../dist/definitions/transform.js")
+    const cjsPlugin = require("../dist/keywords/transform.js")
+
+    cjsDef.should.be.a("function")
+    cjsDef.should.not.have.property("default")
+    cjsDef.transform.should.be.an("object")
+    cjsDef.transform.trim("  abc  ").should.equal("abc")
+    cjsDef().keyword.should.equal("transform")
+
+    cjsPlugin.should.be.a("function")
+    cjsPlugin.should.not.have.property("default")
+
+    const ajv = cjsPlugin(new Ajv())
+    const data = ["  KeepSpaces  "]
+    ajv.validate({type: "array", items: {type: "string", transform: []}}, data).should.equal(true)
+    data.should.deep.equal(["  KeepSpaces  "])
+
+    const trimmed = ["  TrimMe  "]
+    ajv
+      .validate({type: "array", items: {type: "string", transform: ["trim"]}}, trimmed)
+      .should.equal(true)
+    trimmed.should.deep.equal(["TrimMe"])
   })
 })
